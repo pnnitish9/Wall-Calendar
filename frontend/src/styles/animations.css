@@ -1,0 +1,65 @@
+/* Enable 3D rendering for parent containers */
+.perspective-3000 {
+  perspective: 3000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Page Flip Animations */
+@keyframes flip-next {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+@keyframes flip-prev {
+  0% {
+    transform: rotateX(-180deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.animate-flip-next {
+  animation: flip-next 0.9s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  transform-origin: top;
+}
+
+.animate-flip-prev {
+  animation: flip-prev 0.9s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  transform-origin: top;
+}
+
+/* Decorative Wall Hanging Point */
+.hanging-point {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* Custom Scrollbar for Holiday List */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}

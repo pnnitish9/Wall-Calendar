@@ -20,7 +20,8 @@ export const WALL_OPTIONS = [
   { 
     id: 'concrete', 
     name: 'Industrial', 
-    value: 'https://images.unsplash.com/photo-1516541196182-6bdb0516ed27?auto=format&fit=crop&q=80&w=2000', 
+    
+    value: 'https://wallpapers.com/images/hd/4k-ultra-hd-black-brick-wall-bel0fc6907do56z2.jpg', 
     type: 'image' 
   },
   { 

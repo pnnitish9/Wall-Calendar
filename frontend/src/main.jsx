@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import './index.css'; // Ensure your Tailwind directives are in here
+// import './index.css'; // Ensure your Tailwind directives are in here
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

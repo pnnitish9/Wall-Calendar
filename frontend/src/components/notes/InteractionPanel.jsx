@@ -8,25 +8,32 @@ const InteractionPanel = ({ activeNoteTab, setActiveNoteTab, activeRangeId, acti
   const currentText = isRangeTab ? (activeRange?.note || "") : monthNote;
 
   return (
-    <div className="mb-6 bg-slate-50/60 rounded-2xl p-4 border border-slate-100/50 shadow-sm min-h-[140px]">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex gap-4">
+    <div className="mb-4 bg-slate-50/60 rounded-xl p-3 border border-slate-100 shadow-sm">
+      <div className="flex items-center justify-between mb-2 gap-2">
+        <div className="flex gap-2">
           <NoteTab label="Memo" icon={BookOpen} isActive={activeNoteTab === 'month'} onClick={() => setActiveNoteTab('month')} themeText={theme.text} />
-          <NoteTab label={activeRangeId ? 'Range' : 'Select'} icon={MessageSquare} isActive={isRangeTab} isDisabled={!activeRangeId} onClick={() => setActiveNoteTab('range')} themeText={theme.text} />
+          <NoteTab label="Range" icon={MessageSquare} isActive={isRangeTab} isDisabled={!activeRangeId} onClick={() => setActiveNoteTab('range')} themeText={theme.text} />
         </div>
         {activeRangeId && isRangeTab && (
-          <button onClick={deleteRange} className="text-slate-300 hover:text-red-500 transition-colors"><Trash2 size={16} /></button>
+          <button onClick={deleteRange} className="text-slate-300 hover:text-red-500 transition-colors"><Trash2 size={14} /></button>
         )}
       </div>
       
-      {activeRangeId && isRangeTab && <ColorPicker activeRangeColorName={activeRange?.color?.name} onColorSelect={updateActiveRangeColor} />}
+      {/* Color picker height reserved to prevent jumping */}
+      <div className="h-6 mb-1">
+        {activeRangeId && isRangeTab && <ColorPicker activeRangeColorName={activeRange?.color?.name} onColorSelect={updateActiveRangeColor} />}
+      </div>
 
       <textarea 
         value={currentText} 
         onChange={(e) => isRangeTab ? updateActiveRangeNote(e.target.value) : setMonthNote(e.target.value)} 
-        placeholder="Write here..." 
-        className="w-full h-16 bg-transparent border-none focus:ring-0 text-slate-800 font-semibold resize-none leading-6 placeholder:text-slate-300 px-2 mt-1 text-sm" 
-        style={{ backgroundImage: 'linear-gradient(transparent, transparent 23px, #f1f5f9 23px)', backgroundSize: '100% 24px' }} 
+        placeholder="Write..." 
+        className="w-full h-16 bg-transparent border-none focus:ring-0 text-slate-800 font-medium resize-none leading-6 placeholder:text-slate-300 px-1 text-xs overflow-y-auto custom-scrollbar" 
+        style={{ 
+          backgroundImage: 'linear-gradient(transparent, transparent 23px, #e2e8f0 23px)', 
+          backgroundSize: '100% 24px',
+          backgroundAttachment: 'local'
+        }} 
         disabled={isRangeTab && !activeRangeId} 
       />
     </div>
